@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Joyeux Anniversaire 🎉</title>
+  <meta name="description" content="Un message spécial d'anniversaire pour ma meilleure amie — 17 ans ! 🥹❤️" />
+  <meta name="theme-color" content="#1a0a2e" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
+
+  <!-- Open Graph (preview WhatsApp / réseaux sociaux) -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Joyeux Anniversaire 🎉" />
+  <meta property="og:description" content="Un message spécial pour toi — 17 ans 🥹❤️" />
+  <meta property="og:image"       content="photo.jpeg" />
+
+  <!-- Preload critical assets -->
+  <link rel="preload" as="image" href="photo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Confetti + Fireworks Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Stars shooting -->
+  <div class="shooting-stars" id="shooting-stars"></div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+
+      <div class="fingers-row top-fingers">
+        <span class="finger" style="--delay:0s">🙌</span>
+        <span class="finger" style="--delay:0.15s">🎉</span>
+        <span class="finger" style="--delay:0.3s">🙌</span>
+        <span class="finger" style="--delay:0.45s">🎉</span>
+        <span class="finger" style="--delay:0.6s">🙌</span>
+      </div>
+
+      <div class="hero-badge">✨ Aujourd'hui c'est ton jour ✨</div>
+
+      <h1 class="hero-title">
+        <span class="line1">Joyeux</span>
+        <span class="line2">Anniversaire</span>
+        <span class="line3">Ma Meilleure Amie !</span>
+      </h1>
+
+      <div class="fingers-row bottom-fingers">
+        <span class="finger" style="--delay:0.1s">🎊</span>
+        <span class="finger" style="--delay:0.25s">🥳</span>
+        <span class="finger" style="--delay:0.4s">🎊</span>
+        <span class="finger" style="--delay:0.55s">🥳</span>
+        <span class="finger" style="--delay:0.7s">🎊</span>
+      </div>
+
+      <p class="hero-subtitle">Une journée aussi unique que toi 💕</p>
+
+      <button class="scroll-btn" id="scroll-btn" onclick="document.getElementById('photo-section').scrollIntoView({behavior:'smooth'})">
+        <span>Voir la surprise</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </button>
+    </div>
+
+    <!-- Balloons -->
+    <div class="balloons" id="balloons"></div>
+
+    <!-- Glitter overlay -->
+    <div class="glitter-overlay" id="glitter-overlay"></div>
+  </section>
+
+  <!-- ===== PHOTO SECTION ===== -->
+  <section class="photo-section reveal-section" id="photo-section">
+    <div class="section-deco">✨ — ✨</div>
+    <h2 class="section-title">Jolie mousso 🫦</h2>
+    <p class="section-sub">L'anglais la meme sort 😭❤️</p>
+
+    <div class="photo-frame-wrapper">
+      <div class="sparkle-ring"></div>
+      <div class="photo-frame" id="photo-frame" style="cursor: default;">
+        <img id="photo-preview" src="photo.jpeg" alt="Notre photo" style="display: block;" />
+      </div>
+    </div>
+
+    <div class="polaroid-decorations">
+      <div class="deco-star" style="--x:8%;--y:18%;--size:22px">⭐</div>
+      <div class="deco-star" style="--x:85%;--y:15%;--size:26px">💫</div>
+      <div class="deco-star" style="--x:78%;--y:72%;--size:20px">✨</div>
+      <div class="deco-star" style="--x:12%;--y:68%;--size:24px">⭐</div>
+      <div class="deco-star" style="--x:50%;--y:5%;--size:18px">💫</div>
+      <div class="deco-star" style="--x:45%;--y:90%;--size:20px">✨</div>
+    </div>
+  </section>
+
+  <!-- ===== LETTER SECTION ===== -->
+  <section class="letter-section reveal-section" id="letter-section">
+    <div class="section-deco">💌 — 💌</div>
+    <h2 class="section-title">Ma Lettre pour Toi</h2>
+
+    <div class="envelope-wrapper">
+
+      <!-- ENVELOPE -->
+      <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="envelope-top">
+          <div class="flap-triangle" id="flap-triangle"></div>
+        </div>
+        <div class="envelope-body">
+          <div class="envelope-left-fold"></div>
+          <div class="envelope-right-fold"></div>
+          <div class="envelope-bottom-fold"></div>
+          <div class="envelope-front-content">
+            <div class="envelope-seal" id="envelope-seal">💌</div>
+            <p class="envelope-hint">Clique pour ouvrir ta lettre</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LETTER (hidden until envelope opens) -->
+      <div class="letter-paper" id="letter-paper">
+        <div class="letter-header">
+          <div class="letter-roses">🌹 🌸 🌹</div>
+          <p class="letter-date" id="letter-date"></p>
+        </div>
+
+        <div class="letter-body">
+          <p class="letter-greeting">Ma chère meilleure amie,</p>
+          <div class="letter-text" id="letter-text">
+            Joyeux anniversaire mv 🥹❤️<br><br>
+            J'espère que tu passeras une superbe journée avec les gens qui comptent pour toi 😔❤️<br><br>
+            Ah oui, 17 ans c'est grand, un grand âge pour une si petite fille 🥹 Ça me rappelle moi à l'époque, mais bon on parle pas de moi !<br><br>
+            Profite bien de ta dernière année avant la majorité. Bisous, je t'aime 😭❤️❤️
+          </div>
+        </div>
+
+        <div class="letter-footer-deco">💕 ✨ 💕</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WISH SECTION ===== -->
+  <section class="wish-section" id="wish-section">
+    <div class="wish-bg-anim" id="wish-bg-anim"></div>
+    <div class="wish-content">
+      <div class="big-fingers">
+        <span class="big-finger bf1">🙌</span>
+        <span class="big-finger bf2">🎉</span>
+        <span class="big-finger bf3">🙌</span>
+      </div>
+      <h2 class="wish-title">Que tous tes vœux<br>se réalisent !</h2>
+      <div class="wish-emojis">
+        <span class="wish-emoji" style="--d:0s">🌟</span>
+        <span class="wish-emoji" style="--d:0.2s">💫</span>
+        <span class="wish-emoji" style="--d:0.4s">✨</span>
+        <span class="wish-emoji" style="--d:0.6s">🌟</span>
+        <span class="wish-emoji" style="--d:0.8s">💫</span>
+      </div>
+      <button class="celebrate-btn" id="celebrate-btn" onclick="launchCelebration()">
+        🎉 Lancer la fête ! 🎉
+      </button>
+      <p class="celebrate-hint" id="celebrate-hint">Clique pour déclencher la magie ✨</p>
+    </div>
+    <div class="floating-hearts" id="floating-hearts"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
